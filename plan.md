@@ -1,30 +1,26 @@
-## Plan to Create a System Similar to Nimtto.com for Managing Reception Party Invitations
+## Plan to Create a Personal Wedding Reception Invitation Tool
 
-### 1. Core Features
-- **Events for Marriage and Receptions Only**: Focus on creating events specifically for marriage and reception parties.
-- **User Accounts**: Allow users to create and manage their own accounts.
-- **Event Creation**: Enable users to create events (reception parties) with details like date, time, location, and guest list.
-- **Invitation Management**: Allow users to send and manage invitations to guests.
-- **RSVP Tracking**: Track responses from guests (yes/no/maybe).
+### 1. Core Features (personal use only)
+- **Single Event**: Only the wedding reception, with details like date, time, location. No marriage/reception event types and no multi-event support.
+- **Guest List Management**: Manage guest details (names, contact info).
+- **RSVP Tracking**: Track guest responses (yes/no/maybe) and event-level counts (attending/declined/maybe).
 
 ### 2. Tech Stack
 - **Frontend**: Use Next.js, TypeScript, Tailwind, React 19, `@base-ui/react`, Radix/Shadcn primitives.
-- **Backend**: Use Supabase for database and authentication.
-- **Deployment**: Deploy the application to Vercel.
-- **Basic Auth**: Implement basic authentication for now.
+- **Backend**: Use Supabase for database (no authentication; personal use only).
 
 ### 3. Development Steps
 - **Setup Project Structure**: Initialize the project with Next.js and set up the required dependencies.
-- **Implement User Authentication**: Set up basic authentication using Supabase.
-- **Create Event Management System**: Develop the functionality to create, manage, and track events.
-- **Implement Invitation and RSVP System**: Allow users to send invitations and track guest responses.
+- **Create Data Models**: Define the data model for the reception event and guests.
+- **Guest List and RSVP Management**: Develop guest management and RSVP tracking.
 - **Testing**: Conduct unit tests, integration tests, and user acceptance testing.
-- **Deployment**: Deploy the application to Vercel and ensure it is scalable and secure.
-- **Monitoring**: Set up monitoring and logging to track application performance and user activity.
 
-### 4. Maintenance and Updates
-- **Regular Updates**: Keep the application updated with new features and improvements.
-- **User Support**: Provide support to users through a help center or support ticket system.
-- **Security**: Regularly update security measures to protect user data and prevent vulnerabilities.
+### 4. Out of Scope for Now
+- User accounts and authentication.
+- Sending invitations to guests (email).
+- Deployment to Vercel.
+- Multi-event support, monitoring, analytics, help center.
 
-By following this plan, you can create a robust and user-friendly system for managing reception party invitations, similar to nimtto.com. If you need further assistance with any specific part of the plan, feel free to ask!
+We will expand the system later (accounts, invitations, deployment, multi-event support).
+
+By following this plan, you can build a simple personal tool for the wedding reception. If you need further assistance with any specific part of the plan, feel free to ask!
