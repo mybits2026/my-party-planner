@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RsvpStatus {
+  yes
+  no
+  maybe
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  name      String   @default("Wedding Reception")
+  date      DateTime
+  time      String?
+  location  String?
+  createdAt DateTime @default(now())
+  guests    Guest[]
+}
+
+model Guest {
+  id      String     @id @default(cuid())
+  name    String
+  contact String?
+  rsvp    RsvpStatus?
+  eventId String
+  event   Event     @relation(fields: [eventId], references: [id])
+  createdAt DateTime  @default(now())
+}
