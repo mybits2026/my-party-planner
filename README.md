@@ -12,37 +12,34 @@ Personal wedding reception planner (single event: the wedding reception), with g
 
 - Next.js (App Router) + TypeScript + Tailwind CSS 4
 - Prisma 7 (client generated into `src/generated/prisma`) with a PostgreSQL driver adapter (`@prisma/adapter-pg`)
-- Database: Supabase Postgres (no auth; personal use only)
+- Database: PostgreSQL (Supabase for the Vercel deployment; a shared local Docker Postgres for local dev)
 
-## Setup
+## Local development (shared local Postgres)
 
-### 1. Install dependencies
+This app and the get-migrated app share the same local Postgres instance (Docker, port `54322`).
+
+### 1. Start the local Postgres (one instance, shared)
 
 ```bash
-npm install
+docker run -d --name local-postgres -p 54322:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres postgres:16-alpine
 ```
 
-### 2. Configure environment
+### 2. Configure `.env`
 
-`.env` is gitignored (see `.gitignore`). Fill in the connection strings for your target database.
-
-For the Supabase Postgres instance (host `db.vwnzgayneuylizwtmntg.supabase.co`, port `5432`, database `postgres`, user `postgres`):
-
-```env
-DATABASE_URL="postgres://postgres:***@db.vwnzgayneuylizwtmntg.supabase.co:5432/postgres?sslmode=require"
-DIRECT_URL="postgres://postgres:***@db.vwnzgayneuylizwtmntg.supabase.co:5432/postgres?sslmode=require"
-```
-
-Replace `***` with the Supabase database password.
-
-Alternatively, for a local Docker Postgres (from repo memory):
+`.env` is gitignored. For local development, use the shared local Postgres:
 
 ```env
 DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
 DIRECT_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
 ```
 
-### 3. Push the database schema
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Push the database schema
 
 ```bash
 npx prisma db push
@@ -50,18 +47,22 @@ npx prisma db push
 
 There are no migration files; `db push` is the source of truth for the schema (`Event`, `Guest`). It reads the datasource URL from `DIRECT_URL` (see `prisma.config.ts`).
 
-### 4. Run the dev server
+### 5. Run the dev server
 
 ```bash
 npm run dev
 ```
 
-## Deployment (Vercel)
+## Deployment on Vercel
 
-The Vercel project (team `getmigratedteam`, project `my-party-planner`) must have the same two environment variables set (Vercel dashboard → project → Settings → Environment Variables), since `.env` is not used there:
+`.env` is local-only. In the Vercel project (team `getmigratedteam`, project `my-party-planner`) set the same two environment variables to the Supabase connection strings:
 
-- `DATABASE_URL` — Supabase connection string (same as in `.env`)
-- `DIRECT_URL` — same string
+```env
+DATABASE_URL="postgres://postgres:***@db.vwnzgayneuylizwtmntg.supabase.co:5432/postgres?sslmode=require"
+DIRECT_URL="postgres://postgres:***@db.vwnzgayneuylizwtmntg.supabase.co:5432/postgres?sslmode=require"
+```
+
+Replace `***` with the Supabase database password.
 
 Note: the Vercel dashboard also shows a Prisma Postgres integration (host `db.prisma.io`) — that is a separate database; use the Supabase DB for this app.
 
