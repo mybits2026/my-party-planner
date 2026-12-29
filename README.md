@@ -41,13 +41,13 @@ DIRECT_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
 npm install
 ```
 
-### 4. Push the database schema
+### 4. Apply database migrations
 
 ```bash
-npx prisma db push
+npx prisma migrate deploy
 ```
 
-There are no migration files; `db push` is the source of truth for the schema (`Event`, `Guest`). It reads the datasource URL from `DIRECT_URL` (see `prisma.config.ts`).
+Migration files are checked in under `prisma/migrations/` (the initial migration creates the `Event` and `Guest` tables). It reads the datasource URL from `DIRECT_URL` (see `prisma.config.ts`).
 
 ### 5. Run the dev server
 
@@ -65,6 +65,8 @@ DIRECT_URL="postgres://postgres:***@db.vwnzgayneuylizwtmntg.supabase.co:5432/pos
 ```
 
 Replace `***` with the Supabase database password.
+
+The build command applies pending migrations (`prisma migrate deploy`) automatically, so preview and prod get the schema without manual steps.
 
 Note: the Vercel dashboard also shows a Prisma Postgres integration (host `db.prisma.io`) — that is a separate database; use the Supabase DB for this app.
 
