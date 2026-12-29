@@ -18,6 +18,11 @@ export default async function Home() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
+      <p className="mb-4 text-sm">
+        <a href="/invitation" className="text-primary underline underline-offset-4">
+          Shareable invitation page
+        </a>
+      </p>
       <h1 className="font-serif-display text-3xl mb-2">Wedding Reception</h1>
       <p className="text-muted-foreground mb-8">Personal plan for your wedding reception.</p>
 

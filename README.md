@@ -8,6 +8,10 @@ Personal wedding reception planner (single event: the wedding reception), with g
 - Guest list: add/edit/delete guests, set RSVP per guest
 - Event-level counts: total / attending / declined / maybe
 
+## Shareable invitation page
+
+`public/wedding-invitation.html` contains a self-contained wedding invitation page (crimson/gold ornate theme, palace-doors opening ceremony, hero with couple names/AD-BS dates/countdown, "Our Story", "Program Schedule", RSVP & Wishes form, live Guest Blessings wall, host dashboard modal). It is served by the app at [`/invitation`](http://localhost:3000/invitation) via a rewrite in `next.config.ts`. Friends/family can open the page, fill in the RSVP form (name, number of guests, ceremonies, meal preference, blessing), and see their blessing appear in the Guest Blessings wall (stored in localStorage per visitor). The homepage links to it ("Shareable invitation page").
+
 ## Tech Stack
 
 - Next.js (App Router) + TypeScript + Tailwind CSS 4
