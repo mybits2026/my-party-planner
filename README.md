@@ -24,6 +24,8 @@ This app and the get-migrated app share the same local Postgres instance (Docker
 docker run -d --name local-postgres -p 54322:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres postgres:16-alpine
 ```
 
+If the shared local Postgres is already running (for example, because the get-migrated app uses it), skip this step.
+
 ### 2. Configure `.env`
 
 `.env` is gitignored. For local development, use the shared local Postgres:
