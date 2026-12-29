@@ -31,8 +31,8 @@ If the shared local Postgres is already running (for example, because the get-mi
 `.env` is gitignored. For local development, use the shared local Postgres:
 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
-DIRECT_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+DATABASE_URL="postgresql://postgres:***@127.0.0.1:54322/postgres"
+DIRECT_URL="postgresql://postgres:***@127.0.0.1:54322/postgres"
 ```
 
 ### 3. Install dependencies
@@ -57,11 +57,11 @@ npm run dev
 
 ## Deployment on Vercel
 
-`.env` is local-only. In the Vercel project (team `getmigratedteam`, project `my-party-planner`) set the same two environment variables to the Supabase connection strings:
+`.env` is local-only. In the Vercel project (team `getmigratedteam`, project `my-party-planner`) set the same two environment variables to the Supabase pooler connection strings:
 
 ```env
-DATABASE_URL="postgres://postgres:***@db.vwnzgayneuylizwtmntg.supabase.co:5432/postgres?sslmode=require"
-DIRECT_URL="postgres://postgres:***@db.vwnzgayneuylizwtmntg.supabase.co:5432/postgres?sslmode=require"
+DATABASE_URL="postgresql://postgres.***@aws-1-ap-northeast-2.pooler.supabase.com:6543/postgres?pgbouncer=true"
+DIRECT_URL="postgresql://postgres.***@aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres"
 ```
 
 Replace `***` with the Supabase database password.
