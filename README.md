@@ -8,52 +8,61 @@ Personal wedding reception planner (single event: the wedding reception), with g
 - Guest list: add/edit/delete guests, set RSVP per guest
 - Event-level counts: total / attending / declined / maybe
 
-## Tech stack
+## Tech Stack
 
 - Next.js (App Router) + TypeScript + Tailwind CSS 4
 - Prisma 7 (client generated into `src/generated/prisma`) with a PostgreSQL driver adapter (`@prisma/adapter-pg`)
-- Database: PostgreSQL (Supabase for the Vercel deployment; a shared local Docker Postgres for local dev)
+- Database: Supabase Postgres (no auth; personal use only)
 
-## Local development (shared local Postgres)
+## Local development
 
-This app and the get-migrated app share the same local Postgres instance (Docker, port `54322`).
+This project uses Next.js and Supabase for local development. Follow these steps to get your environment set up.
 
-### 1. Start the local Postgres (one instance, shared)
+### Prerequisites
+
+1. **Node.js**: Make sure you have Node.js (which includes npm) installed.
+2. **Docker**: You must have [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+3. **Supabase CLI**: Install the command-line interface:
+   - macOS / Linux (Homebrew): `brew install supabase/tap/supabase`
+   - Windows (Scoop): `scoop bucket add supabase` then `scoop install supabase`
+
+### Step-by-Step Guide
+
+**1. Start the Supabase Services**
 
 ```bash
-docker run -d --name local-postgres -p 54322:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres postgres:16-alpine
+supabase start
 ```
 
-If the shared local Postgres is already running (for example, because the get-migrated app uses it), skip this step.
+**2. Configure Your Environment File**
 
-### 2. Configure `.env`
+Copy the example file:
 
-`.env` is gitignored. For local development, use the shared local Postgres:
-
-```env
-DATABASE_URL="postgresql://postgres:***@127.0.0.1:54322/postgres"
-DIRECT_URL="postgresql://postgres:***@127.0.0.1:54322/postgres"
+```bash
+cp .env.example .env
 ```
 
-### 3. Install dependencies
+The `.env.example` contains the local connection strings (Supabase local stack on `127.0.0.1:54322`).
+
+**3. Install Dependencies**
 
 ```bash
 npm install
 ```
 
-### 4. Apply database migrations
+**4. Run Database Migrations**
 
 ```bash
-npx prisma migrate deploy
+npx prisma migrate dev
 ```
 
-Migration files are checked in under `prisma/migrations/` (the initial migration creates the `Event` and `Guest` tables). It reads the datasource URL from `DIRECT_URL` (see `prisma.config.ts`).
-
-### 5. Run the dev server
+**5. Run the Application**
 
 ```bash
 npm run dev
 ```
+
+You can now view your local instance of the application by opening **http://localhost:3000** in your web browser.
 
 ## Deployment on Vercel
 
