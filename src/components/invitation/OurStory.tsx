@@ -21,7 +21,7 @@ export function OurStory() {
           </div>
           <div>
             <p className="text-gold-600 uppercase tracking-widest text-xs font-semibold">{t("brideSide")}</p>
-            <p className="font-serif text-xl font-bold text-crimson-900 mt-1">Sumita (Maya) Basnet</p>
+            <p className="font-serif text-xl font-bold text-crimson-900 mt-1">Sumita Basnet</p>
             <p className="text-crimson-900/70">{t("brideParents")}</p>
           </div>
         </div>

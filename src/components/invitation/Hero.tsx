@@ -2,13 +2,15 @@
 
 import { CalendarCheck, Sparkles } from "lucide-react";
 import { useCountdown } from "./useCountdown";
-import { WEDDING_TARGET } from "./constants";
 import { useInvitation, guestGreeting } from "./InvitationContext";
+import { eventTarget, formatAdDate, formatBsDate } from "./eventFormat";
 
 export function Hero() {
-  const { t, lang, guestName } = useInvitation();
-  const { days, hours, mins, secs } = useCountdown(WEDDING_TARGET);
+  const { t, lang, guestName, event } = useInvitation();
+  const { days, hours, mins, secs } = useCountdown(eventTarget(event));
   const greeting = guestGreeting(lang, guestName);
+  const adDate = event ? formatAdDate(event.date) : "January 30, 2027";
+  const bsDate = event ? formatBsDate(event.date) : "Magh 16, 2083";
 
   const tiles = [
     { value: String(days).padStart(2, "0"), label: t("days") },
@@ -39,18 +41,18 @@ export function Hero() {
           <span className="h-px w-12 sm:w-20 bg-gold-500/60" />
         </div>
         <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold gold-gradient-text tracking-wide leading-tight">
-          Sumita <span className="text-2xl sm:text-3xl md:text-4xl font-serif italic font-normal text-gold-300">(Maya)</span> Basnet
+          Sumita Basnet
         </h1>
 
         <div className="mt-8 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-5 bg-ivory-50/10 backdrop-blur-sm border border-gold-400/40 rounded-2xl px-6 py-4">
           <div className="text-center">
             <span className="block text-xs uppercase tracking-widest text-gold-300">{t("dateLabelAD")}</span>
-            <span className="font-serif text-lg md:text-xl font-semibold text-ivory-50">February 14, 2027</span>
+            <span className="font-serif text-lg md:text-xl font-semibold text-ivory-50">{adDate}</span>
           </div>
           <span className="hidden sm:block h-8 w-px bg-gold-400/40" />
           <div className="text-center">
             <span className="block text-xs uppercase tracking-widest text-gold-300">{t("dateLabelBS")}</span>
-            <span className="font-serif text-lg md:text-xl font-semibold text-ivory-50">Falgun 2, 2083</span>
+            <span className="font-serif text-lg md:text-xl font-semibold text-ivory-50">{bsDate}</span>
           </div>
         </div>
 

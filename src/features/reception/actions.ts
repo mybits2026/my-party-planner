@@ -30,6 +30,7 @@ export async function saveEvent(formData: FormData) {
     }
 
     revalidatePath("/");
+    revalidatePath("/invitation");
   } catch (err) {
     console.error("[saveEvent]", err);
   }

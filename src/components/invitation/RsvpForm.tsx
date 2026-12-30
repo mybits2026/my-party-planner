@@ -9,7 +9,7 @@ import { CEREMONIES } from "./rsvps";
 
 const GUEST_OPTIONS = ["1", "2", "3", "4", "5+"];
 const DIET_OPTIONS = ["Vegetarian", "Non-Vegetarian", "Vegan / Gluten-Free", "No Preference"];
-const CHECKBOX_KEYS = ["chkEvent1", "chkEvent2", "chkEvent3"] as const;
+const CHECKBOX_KEYS = ["chkEvent3"] as const;
 
 export function RsvpForm() {
   const { t, addRsvp, guestName } = useInvitation();
@@ -78,7 +78,7 @@ export function RsvpForm() {
         <label className="block text-xs font-semibold uppercase tracking-wider text-crimson-900 mb-2">
           {t("labelEvents")}
         </label>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5">
           {CEREMONIES.map((c, i) => (
             <label
               key={c}

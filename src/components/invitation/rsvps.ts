@@ -11,16 +11,16 @@ export type RsvpDraft = Omit<RsvpEntry, "time">;
 
 export const STORAGE_KEY = "sunil_sumita_wedding_invitation_v1";
 
-export const CEREMONIES = ["Mehendi & Haldi", "Wedding", "Reception"];
+export const CEREMONIES = ["Reception"];
 
 const defaultRsvps: RsvpEntry[] = [
   {
     name: "Gautam & Basnet Families",
     guests: 10,
-    ceremonies: ["Mehendi & Haldi", "Wedding", "Reception"],
+    ceremonies: ["Reception"],
     diet: "Vegetarian",
     wish:
-      "Wishing Sunil & Sumita (Maya) a lifetime of love, harmony, and endless happiness together!",
+      "Wishing Sunil & Sumita a lifetime of love, harmony, and endless happiness together!",
     time: new Date().toISOString(),
   },
 ];
@@ -59,14 +59,10 @@ export function escapeHtml(str: string): string {
 }
 
 export function rsvpStats(entries: RsvpEntry[]) {
-  let totalMehendi = 0;
-  let totalWedding = 0;
   let totalReception = 0;
   for (const item of entries) {
     const count = parseInt(String(item.guests), 10) || 1;
-    if (item.ceremonies.includes("Mehendi & Haldi")) totalMehendi += count;
-    if (item.ceremonies.includes("Wedding")) totalWedding += count;
     if (item.ceremonies.includes("Reception")) totalReception += count;
   }
-  return { total: entries.length, totalMehendi, totalWedding, totalReception };
+  return { total: entries.length, totalReception };
 }
