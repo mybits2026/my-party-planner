@@ -50,18 +50,10 @@ export function HostDashboard({ open, onClose }: { open: boolean; onClose: () =>
         </div>
 
         <div className="p-6 overflow-y-auto space-y-6">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             <div className="bg-white border border-gold-500/35 rounded-xl p-3 text-center">
               <span className="block text-xs text-crimson-900/70">Total RSVPs</span>
               <span className="font-display text-2xl font-bold text-crimson-900">{stats.total}</span>
-            </div>
-            <div className="bg-white border border-gold-500/35 rounded-xl p-3 text-center">
-              <span className="block text-xs text-crimson-900/70">Mehendi &amp; Haldi</span>
-              <span className="font-display text-2xl font-bold text-amber-700">{stats.totalMehendi}</span>
-            </div>
-            <div className="bg-white border border-gold-500/35 rounded-xl p-3 text-center">
-              <span className="block text-xs text-crimson-900/70">Wedding Guests</span>
-              <span className="font-display text-2xl font-bold text-crimson-800">{stats.totalWedding}</span>
             </div>
             <div className="bg-white border border-gold-500/35 rounded-xl p-3 text-center">
               <span className="block text-xs text-crimson-900/70">Reception Guests</span>

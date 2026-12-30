@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { translations } from "./translations";
 import type { Lang, TranslationKey } from "./translations";
 import { RsvpEntry, RsvpDraft, STORAGE_KEY, loadRsvps } from "./rsvps";
+import type { InvitationEvent } from "./event";
 import { useAmbientChime } from "./useAmbientChime";
 
 interface InvitationContextValue {
@@ -16,6 +17,7 @@ interface InvitationContextValue {
   toggleMusic: () => void;
   rsvps: RsvpEntry[];
   addRsvp: (draft: RsvpDraft) => void;
+  event: InvitationEvent | null;
 }
 
 const InvitationContext = createContext<InvitationContextValue | null>(null);
@@ -29,7 +31,13 @@ export function guestGreeting(lang: Lang, guestName: string | null): string {
   return lang === "en" ? "Namaste & Warm Welcome" : "नमस्ते तथा हार्दिक स्वागतम्";
 }
 
-export function InvitationProvider({ children }: { children: ReactNode }) {
+export function InvitationProvider({
+  children,
+  event,
+}: {
+  children: ReactNode;
+  event?: InvitationEvent | null;
+}) {
   const [lang, setLang] = useState<Lang>("en");
   const [guestName, setGuestName] = useState<string | null>(null);
   const [rsvps, setRsvps] = useState<RsvpEntry[]>(() => loadRsvps());
@@ -61,7 +69,7 @@ export function InvitationProvider({ children }: { children: ReactNode }) {
 
   return (
     <InvitationContext.Provider
-      value={{ lang, t, toggleLang, guestName, musicOn, toggleMusic, rsvps, addRsvp }}
+      value={{ lang, t, toggleLang, guestName, musicOn, toggleMusic, rsvps, addRsvp, event: event ?? null }}
     >
       {children}
     </InvitationContext.Provider>

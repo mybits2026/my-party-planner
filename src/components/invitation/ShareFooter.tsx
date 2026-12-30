@@ -8,7 +8,7 @@ export function ShareFooter() {
   const { t } = useInvitation();
 
   const shareWhatsApp = () => {
-    const text = encodeURIComponent("Wedding invitation: Sunil & Sumita (Maya)");
+    const text = encodeURIComponent("Wedding invitation: Sunil & Sumita");
     const url = encodeURIComponent(window.location.href);
     window.open(`https://wa.me/?text=${text} ${url}`, "_blank");
   };
@@ -22,7 +22,7 @@ export function ShareFooter() {
   return (
     <footer className="bg-crimson-950 text-ivory-100 py-12 px-4 border-t-4 border-gold-500 text-center">
       <div className="max-w-2xl mx-auto">
-        <h2 className="font-display text-2xl gold-gradient-text font-bold mb-2">Sunil &amp; Sumita (Maya)</h2>
+        <h2 className="font-display text-2xl gold-gradient-text font-bold mb-2">Sunil &amp; Sumita</h2>
         <p className="text-sm text-ivory-200/80 mb-6">{t("footerQuote")}</p>
 
         <div className="flex flex-wrap justify-center gap-3 mb-8">

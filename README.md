@@ -12,11 +12,11 @@ Personal wedding reception planner (single event: the wedding reception), with g
 
 The invitation page is built from Next.js components (no standalone HTML file) and served at [`/invitation`](http://localhost:3000/invitation) via the app route `src/app/invitation/page.tsx`. Components live in `src/components/invitation/`:
 
-- `OpeningCeremony` — palace-doors overlay, golden wax seal to open, floating petals
+- `OpeningCeremony` — palace-doors overlay, golden wax seal (Namaste greeting) to open, floating petals
 - `Header` — language switch (English/Nepali), ambient chime music toggle, host dashboard toggle
-- `Hero` — couple names, AD/BS dates, countdown timer
+- `Hero` — couple names, AD/BS reception dates (from the DB event), countdown timer
 - `OurStory` — story text and family details
-- `ProgramSchedule` — Mehendi & Haldi, Wedding Ceremony, Reception Party cards
+- `ProgramSchedule` — single Reception Party card (date/venue from the reception event in the DB)
 - `RsvpForm` + `BlessingsWall` — RSVP form (name, guests, ceremonies, meal, blessing) and the live Guest Blessings wall; entries are stored in localStorage per visitor via the shared store in `InvitationContext`
 - `ShareFooter` — WhatsApp share and copy-invitation-link buttons
 - `HostDashboard` — host modal with RSVP stats, guest response table, and CSV export
