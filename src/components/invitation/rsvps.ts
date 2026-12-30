@@ -3,7 +3,6 @@ export interface RsvpEntry {
   guests: number;
   ceremonies: string[];
   diet: string;
-  wish: string;
   time: string;
 }
 
@@ -19,8 +18,6 @@ const defaultRsvps: RsvpEntry[] = [
     guests: 10,
     ceremonies: ["Reception"],
     diet: "Vegetarian",
-    wish:
-      "Wishing Sunil & Sumita a lifetime of love, harmony, and endless happiness together!",
     time: new Date().toISOString(),
   },
 ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, CalendarPlus, Map as MapIcon, MapPin, Music, Shirt } from "lucide-react";
+import { Calendar, CalendarPlus, Map as MapIcon, MapPin, Music } from "lucide-react";
 import { toast } from "sonner";
 import { useInvitation } from "./InvitationContext";
 import { formatAdDate, formatBsDate } from "./eventFormat";
@@ -42,10 +42,6 @@ export function ProgramSchedule() {
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-gold-600" />
                   <span>{venueLine}</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Shirt className="w-4 h-4 shrink-0 mt-0.5 text-gold-600" />
-                  <span>{t("event3Dress")}</span>
                 </div>
               </div>
             </div>

@@ -12,13 +12,12 @@ export function HostDashboard({ open, onClose }: { open: boolean; onClose: () =>
   const stats = rsvpStats(rsvps);
 
   const exportCsv = () => {
-    const headers = ["Name", "Guests", "Ceremonies", "Meal Preference", "Wish", "Timestamp"];
+    const headers = ["Name", "Guests", "Ceremonies", "Meal Preference", "Timestamp"];
     const rows = rsvps.map((item) => [
       `"${(item.name || "").replace(/"/g, '""')}"`,
       item.guests,
       `"${(item.ceremonies || []).join("; ")}"`,
       `"${item.diet}"`,
-      `"${(item.wish || "").replace(/"/g, '""')}"`,
       `"${item.time || ""}"`,
     ]);
     const csv = [headers, ...rows].map((r) => r.join(",")).join("\n");
@@ -80,7 +79,6 @@ export function HostDashboard({ open, onClose }: { open: boolean; onClose: () =>
                   <th className="p-3">Guests</th>
                   <th className="p-3">Ceremonies</th>
                   <th className="p-3">Diet</th>
-                  <th className="p-3">Message</th>
                 </tr>
               </thead>
               <tbody>
@@ -90,7 +88,6 @@ export function HostDashboard({ open, onClose }: { open: boolean; onClose: () =>
                     <td className="p-3">{item.guests}</td>
                     <td className="p-3">{escapeHtml((item.ceremonies || []).join(", "))}</td>
                     <td className="p-3">{escapeHtml(item.diet)}</td>
-                    <td className="p-3 text-crimson-900/75 max-w-[180px] truncate">{escapeHtml(item.wish || "-")}</td>
                   </tr>
                 ))}
               </tbody>
