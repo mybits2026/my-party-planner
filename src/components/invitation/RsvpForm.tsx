@@ -29,10 +29,9 @@ export function RsvpForm() {
     const guests = parseInt(String(data.get("guests") ?? "1"), 10) || 1;
     const diet = String(data.get("diet") ?? "Vegetarian");
     const ceremonies = Array.from(data.getAll("ceremonies")).map(String);
-    const wish = String(data.get("wish") ?? "").trim();
-    addRsvp({ name, guests, ceremonies, diet, wish });
+    addRsvp({ name, guests, ceremonies, diet });
     e.currentTarget.reset();
-    toast("Thank you! Your RSVP & blessing are saved.");
+    toast("Thank you! Your RSVP is saved.");
   };
 
   return (
@@ -102,18 +101,6 @@ export function RsvpForm() {
             </option>
           ))}
         </select>
-      </div>
-
-      <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-crimson-900 mb-1.5">
-          {t("labelWish")}
-        </label>
-        <textarea
-          id="rsvp-wish"
-          rows={3}
-          placeholder="Write your wishes and blessings..."
-          className="w-full px-4 py-2.5 rounded-lg bg-white border border-gold-500/40 focus:border-crimson-800 focus:ring-2 focus:ring-crimson-800/20 outline-none text-sm"
-        />
       </div>
 
       <button

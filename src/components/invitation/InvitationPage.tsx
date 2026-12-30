@@ -7,7 +7,6 @@ import { Hero } from "./Hero";
 import { OurStory } from "./OurStory";
 import { ProgramSchedule } from "./ProgramSchedule";
 import { RsvpForm } from "./RsvpForm";
-import { BlessingsWall } from "./BlessingsWall";
 import { ShareFooter } from "./ShareFooter";
 import { HostDashboard } from "./HostDashboard";
 
@@ -27,7 +26,6 @@ export function InvitationPage() {
             <div className="lg:col-span-7 bg-ivory-50 ornate-border rounded-2xl p-6 md:p-8 shadow-sm">
               <RsvpForm />
             </div>
-            <BlessingsWall />
           </div>
         </section>
         <ShareFooter />
