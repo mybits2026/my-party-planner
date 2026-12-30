@@ -4,6 +4,7 @@ export const translations = {
  musicOn: "Playing",
  hostBtn: "Host",
  invocation: "|| Shree Ganeshaya Namaha ||",
+ namaskar: "नमस्ते",
  heroSubtitle: "Together with their families, invite you to celebrate the wedding reception of",
  dateLabelAD: "AD Date",
  dateLabelBS: "BS Date (वि.सं.)",
@@ -40,13 +41,15 @@ export const translations = {
  footerQuote: "Your presence and blessings are the greatest gift we could ask for.",
  btnWhatsApp: "Share on WhatsApp",
  btnCopyLink: "Copy Invitation Link",
- hostModalTitle: "Host RSVP Dashboard"
+ hostModalTitle: "Host RSVP Dashboard",
+ tapToOpen: "Tap to Open"
  },
  ne: {
  musicOff: "संगीत",
  musicOn: "बजिरहेको",
  hostBtn: "आयोजक",
  invocation: "|| श्री गणेशाय नमः ||",
+ namaskar: "नमस्ते",
  heroSubtitle: "हाम्रा सम्पूर्ण परिवारजनको साथमा, हामी यहाँलाई हाम्रो स्वागत समारोहमा हार्दिक निमन्त्रणा गर्दछौं",
  dateLabelAD: "अंग्रेजी मिति (AD)",
  dateLabelBS: "नेपाली मिति (वि.सं.)",
@@ -83,7 +86,8 @@ export const translations = {
  footerQuote: "तपाईंको गरिमामय उपस्थिति र आशिर्वाद नै हाम्रो लागि सबैभन्दा ठूलो उपहार हो।",
  btnWhatsApp: "ह्वाट्सएपमा सेयर गर्नुहोस्",
  btnCopyLink: "लिङ्क कपी गर्नुहोस्",
- hostModalTitle: "आयोजक RSVP ड्यासबोर्ड"
+ hostModalTitle: "आयोजक RSVP ड्यासबोर्ड",
+ tapToOpen: "खोल्न थिच्नुहोस्"
  }
 
 };
