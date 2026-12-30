@@ -14,7 +14,7 @@ export function Header({ onOpenHost }: { onOpenHost: () => void }) {
           className="font-display text-gold-300 font-semibold text-sm sm:text-base tracking-wider flex items-center gap-2"
         >
           <span className="w-2 h-2 rounded-full bg-gold-400 inline-block" />
-          <span>S &amp; S</span>
+          <span>{t("namaskar")}</span>
         </a>
 
         <div className="flex items-center gap-2">

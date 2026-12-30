@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { useInvitation, guestGreeting } from "./InvitationContext";
+import { useInvitation } from "./InvitationContext";
 
 interface Petal {
   id: number;
@@ -17,7 +17,7 @@ const PETAL_COLORS = ["#E2BA57", "#C99B3B", "#A61C2E", "#F2D68B"];
 let petalSeq = 0;
 
 export function OpeningCeremony() {
-  const { lang, guestName, toggleMusic, musicOn } = useInvitation();
+  const { t, toggleMusic, musicOn } = useInvitation();
   const [opened, setOpened] = useState(false);
   const [petals, setPetals] = useState<Petal[]>([]);
 
@@ -42,8 +42,6 @@ export function OpeningCeremony() {
     if (!musicOn) toggleMusic();
   }, [spawnPetals, toggleMusic, musicOn]);
 
-  const greeting = guestGreeting(lang, guestName);
-
   return (
     <>
       <div className={`curtain-overlay${opened ? " opened" : ""}`} aria-label="Opening Ceremony">
@@ -64,7 +62,10 @@ export function OpeningCeremony() {
           >
             <div className="w-full h-full rounded-full border-2 border-crimson-900/40 bg-gradient-to-br from-gold-400 to-gold-600 flex flex-col items-center justify-center text-crimson-950 px-3 text-center">
               <span className="text-xs md:text-sm font-display font-semibold tracking-wide leading-snug">
-                {greeting}
+                {t("namaskar")}
+              </span>
+              <span className="text-[10px] md:text-xs font-semibold tracking-widest uppercase mt-1 opacity-90">
+                {t("tapToOpen")}
               </span>
             </div>
           </button>
