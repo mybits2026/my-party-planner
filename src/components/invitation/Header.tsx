@@ -31,7 +31,7 @@ export function Header({ onOpenHost }: { onOpenHost: () => void }) {
             id="music-toggle-btn"
             onClick={toggleMusic}
             className="px-3 py-1.5 rounded-full bg-crimson-800 hover:bg-crimson-950 border border-gold-400/50 text-gold-300 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
-            title="Toggle Ambient Chime Music"
+            title="Toggle Nepali Marriage Theme Music"
           >
             {musicOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
             <span id="music-label" className="hidden sm:inline">

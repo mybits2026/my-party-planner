@@ -6,7 +6,7 @@ import { translations } from "./translations";
 import type { Lang, TranslationKey } from "./translations";
 import { RsvpEntry, RsvpDraft, STORAGE_KEY, loadRsvps } from "./rsvps";
 import type { InvitationEvent } from "./event";
-import { useAmbientChime } from "./useAmbientChime";
+import { useAmbientMusic } from "./useAmbientMusic";
 
 interface InvitationContextValue {
   lang: Lang;
@@ -41,7 +41,7 @@ export function InvitationProvider({
   const [lang, setLang] = useState<Lang>("en");
   const [guestName, setGuestName] = useState<string | null>(null);
   const [rsvps, setRsvps] = useState<RsvpEntry[]>(() => loadRsvps());
-  const { playing: musicOn, toggle: toggleMusic } = useAmbientChime();
+  const { playing: musicOn, toggle: toggleMusic } = useAmbientMusic();
 
   useEffect(() => {
     try {
