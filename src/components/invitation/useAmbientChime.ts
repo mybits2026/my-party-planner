@@ -47,18 +47,16 @@ export function useAmbientChime() {
     if (ctx.state === "suspended") {
       void ctx.resume();
     }
-    if (playing) {
-      if (timerRef.current !== null) {
-        clearInterval(timerRef.current);
-        timerRef.current = null;
-      }
+    if (timerRef.current !== null) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
       setPlaying(false);
     } else {
       playChime();
       timerRef.current = window.setInterval(playChime, 2400);
       setPlaying(true);
     }
-  }, [ensureAudio, playChime, playing]);
+  }, [ensureAudio, playChime]);
 
   return { playing, toggle };
 }
