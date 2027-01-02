@@ -13,7 +13,7 @@ Personal wedding reception planner (single event: the wedding reception), with g
 The invitation page is built from Next.js components (no standalone HTML file) and served at [`/invitation`](http://localhost:3000/invitation) via the app route `src/app/invitation/page.tsx`. Components live in `src/components/invitation/`:
 
 - `OpeningCeremony` — palace-doors overlay, golden wax seal (Namaste greeting) to open, floating petals
-- `Header` — language switch (English/Nepali), ambient Nepali marriage theme music toggle, host dashboard toggle
+- `Header` — language switch (English/Nepali), ambient chime music toggle, host dashboard toggle
 - `Hero` — couple names, AD/BS reception dates (from the DB event), countdown timer
 - `OurStory` — story text and family details
 - `ProgramSchedule` — single Reception Party card (date/venue from the reception event in the DB)

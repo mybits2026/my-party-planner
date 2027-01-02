@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db/client";
 import { InvitationProvider } from "@/components/invitation/InvitationContext";
 import { InvitationPage } from "@/components/invitation/InvitationPage";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Sunil & Sumita — Wedding Reception Invitation",
 };
